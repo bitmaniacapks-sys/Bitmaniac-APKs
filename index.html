@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitManiac APKs</title>
+    <meta name="description" id="meta-description" content="Download premium Android games, PC software, and exclusive mods at BitManiac APKs. Experience lightning-fast, secure, and 100% verified digital downloads powered by Virus Total.">
+    
+    <meta property="og:site_name" content="BitManiac">
+    <meta property="og:title" content="BitManiac APKs">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context" : "https://schema.org",
+      "@type" : "WebSite",
+      "name" : "BitManiac APKs",
+      "url" : "https://bitmaniacapks.online"
+    }
+    </script>
+    
+    <link rel="icon" type="image/jpeg" sizes="20x20" href="images/bit-fav.jpeg">
+    <link rel="icon" type="image/jpeg" sizes="20x20" href="images/bit-fav.jpeg">
+    <link rel="apple-touch-icon" href="images/bit-fav.jpeg">
+    
+    <script src="column-db.js"></script>
+    <script src="page-db.js"></script>
+
+    <style>
+        :root { 
+            --bg: #ffffff; --card: #ffffff; --text: #202124; --hdbg: #E6FFFE;
+            --accent: #2563eb; --sbborder: #ffffff; --secondary: #5f6368; --border: #e0e0e0; --sbarb: #2563eb; --lop: rgba(255,255,255,0.3);
+        }
+        [data-theme="dark"] { 
+            --bg: #202021; --card: #1e1e1e; --text: #e8eaed; --hdbg: #0A0B29;
+            --sbborder: #202021; --secondary: #3DFFF7; --border: #444; --sbarb: #2563eb; --lop: rgba(255,255,255,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; transition: 0.001s; }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+        /* --- HEADER --- */
+        .header-container {
+            position: sticky; top: 0; z-index: 1000; width: 100%;
+            background: var(--hdbg); border-bottom: 1px solid var(--border);
+            display: flex; flex-direction: column; align-items: center; padding: 10px 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2); margin-bottom: 15px;
+        }
+        .top-row { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .brand-group { display: flex; align-items: center; gap: 12px; }
+        .brand-name { font-size: 26px; font-weight: 700; cursor: pointer; color: #2563eb; display: flex; align-items: center; gap: 8px;}
+
+        .search-pill {
+            width: 100%; max-width: 630px; background: var(--card);
+            border: 2px solid var(--sbarb); border-radius: 60px;
+            display: flex; align-items: center; padding: 8px 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5); margin-bottom: 15px;
+        }
+        .search-pill input { border: none; background: transparent; color: var(--text); width: 100%; margin-left: 10px; outline: none; }
+
+        .nav-tabs { display: flex; gap: 0.05px; width: 100%; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+        .tab { padding: 8px 12px; font-size: 13px; color: var(--secondary); cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; font-weight: 600; }
+        .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        /* --- UI COMPONENTS --- */
+        .featured-wrapper { display: flex; gap: 15px; overflow-x: auto; padding: 10px 15px; scrollbar-width: thin; scrollbar-color: var(--sbarb) transparent; }
+        .feat-card { min-width: 310px; background: var(--bg); border-radius: 20px; overflow: hidden; cursor: pointer; flex-shrink: 0; }
+        .feat-img-wrap { width: 100%; height: 175px; position: relative; background: #000; border-radius: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.5); margin-bottom: 15px; }
+        .feat-img-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+        .feat-tag { position: absolute; top: 0px; left: 0px; background: linear-gradient(90deg, #2563eb, #51DAFF); color: #ffffff; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 700;  box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+        
+        .stats-bar { display: flex; justify-content: space-around; background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 15px; margin: 20px 0; }
+        .stat-item { text-align: center; flex: 1; border-right: 1px solid var(--border); }
+        .stat-item:last-child { border-right: none; }
+        .stat-val { font-weight: 800; font-size: 16px; }
+        .stat-lbl { font-size: 11px; color: var(--secondary); text-transform: uppercase; }
+
+        .grid-container { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 15px; max-width: 1200px; margin: 0 auto; }
+        @media (min-width: 768px) { .grid-container { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .grid-container { grid-template-columns: repeat(3, 1fr); } }
+
+        .ss-container { display: flex; gap: 10px; overflow-x: auto; margin: 20px 0; padding-bottom: 10px; }
+        .ss-img { width: 280px; height: 160px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+
+        .breadcrumbs { font-size: 12px; color: var(--secondary); margin-bottom: 15px; }
+        .breadcrumbs b { color: var(--accent); cursor: pointer; }
+
+        .dl-btn { width: 100%; height: 75px; background: #2563eb; color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 18px; margin-top: 20px; }
+        .dl-btn:disabled { background: #2563eb; opacity: 0.7; cursor: not-allowed; }
+
+        /* ADSTERRA PLACEHOLDER STYLE */
+        .ad-slot { width: 100%; display: flex; justify-content: center; align-items: center; margin: 15px 0; min-height: 50px; }
+
+        .footer-card { background: #091324; border: 1px solid var(--border); padding: 15px; border-radius: 12px; margin-top: 20px; width: 100%; height: 300px; }
+        .footer-card h4 { color: var(--accent); margin-bottom: 10px; }
+
+        /* --- MENU --- */
+        .menu-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10,10,10,0.0); z-index: 2000; display: none; 
+        }
+        .menu-content {
+            position: fixed; top: 0; left: -280px; width: 280px; height: 100%;
+            background: rgba(255,255,255,0.15); backdrop-filter: blur(25px); z-index: 2001; transition: left 0.3s ease; border-radius: 20px; border: 2px solid var(--lop);
+            padding: 20px; display: flex; flex-direction: column; gap: 15px;
+            box-shadow: 2px 0 16px rgba(0,0,0,0.4);
+        }
+        .menu-open .menu-overlay { display: block; }
+        .menu-open .menu-content { left: 0; }
+        .menu-item {
+            color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 10px; background: linear-gradient(90deg, #2563eb, #51DAFF);
+            border-radius: 20px; cursor: pointer;
+        }
+        .menu-item:hover { background: linear-gradient(90deg, #2563eb, #51DAFF); }
+
+        /* --- MODAL POP-UP --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 3000; display: none;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-content {
+            background: var(--card); color: var(--text); padding: 25px;
+            border-radius: 15px; max-width: 450px; width: 100%; 
+            position: relative; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: popUp 0.3s ease-out forwards;
+        }
+        .modal-close {
+            position: absolute; top: 15px; right: 15px; background: #ff4757; color: white;
+            border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; font-size: 14px;
+        }
+        @keyframes popUp {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+<div class="menu-overlay" onclick="Engine.toggleMenu()"></div>
+<div class="menu-content">
+    <div class="menu-item" onclick="Engine.tab('privacy')">🛡 Privacy Policy</div>
+    <a href="https://t.me/bit1apk" target="_blank" class="menu-item">🌍 Join Telegram</a>
+    <div class="menu-item" onclick="Engine.tab('about')">❔ About Us</div>
+    <div class="menu-item" onclick="Engine.tab('You Accepted Our Cookies. Thank You')">🍪 Accept Cookies</div>
+    <a href="https://t.me/bit1apk" target="_blank" class="menu-item">FAQs</a>
+</div>
+
+<div class="header-container">
+    <div class="top-row">
+        <div class="brand-group">
+            <span style="font-size:24px; cursor:pointer;" onclick="Engine.toggleMenu()">≡</span>
+            <span class="brand-name" onclick="Engine.navigate('/')"><img src='images/bit-fav.jpeg' style= 'width: 30px; height: 30px; border-radius: 10px;'>BitManiac APKs</span>
+        </div>
+        <button onclick="Engine.toggleTheme()" style="background:none; border:none; font-size:20px; cursor:pointer">🌘</button>
+       
+    </div>
+        
+    <div class="search-pill">
+        <span><img src='images/searchbm.png' style= 'width: 20px; height: 20px; border-radius: 20px;'></span>
+        <input type="text" id="searchInput" placeholder="Search games, apps..." oninput="Engine.search(this.value)">
+    </div>
+    <nav class="nav-tabs">
+        <div class="tab active" id="tab-all" onclick="Engine.setTab('all')">🏠Home</div>
+        <div class="tab" id="tab-games" onclick="Engine.setTab('games')">🎮Games</div>
+        <div class="tab" id="tab-apps" onclick="Engine.setTab('apps')">📱Apps</div>
+        <div class="tab" id="tab-pc" onclick="Engine.setTab('pc')">💎PRO</div>
+        <div class="tab" id="tab-mods" onclick="Engine.setTab('mods')">🛠Mods</div>
+    </nav>
+</div>
+
+<div class="modal-overlay" id="infoModal" onclick="Engine.closeModal(event)">
+    <div class="modal-content" id="modalBody">
+        </div>
+</div>
+
+<div id="root"></div>
+<div id="footer-card"></div>
+<script>
+const Engine = {
+    currentTab: 'all',
+    adsterraURL: 'https://heavenlysuspicious.com/ucdejfiw?key=fc6b36ace34c67106277d166dcd346bb', // PASTE YOUR ADSTERRA DIRECT LINK HERE
+
+    // --- PHASE 2 ROUTER NAVIGATION ---
+    navigate: function(path) {
+        window.history.pushState({}, '', path);
+        this.router();
+    },
+
+    toggleTheme: () => {
+        const b = document.body;
+        b.setAttribute('data-theme', b.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    },
+
+    toggleMenu: () => {
+        document.body.classList.toggle('menu-open');
+    },
+
+    setTab: function(type) {
+        this.currentTab = type;
+        // Resets the URL cleanly back to the home page without a full reload
+        window.history.pushState({}, '', '/'); 
+        this.renderHome();
+    },
+
+    search: function(q) {
+        const root = document.getElementById('root');
+        if (!q.trim()) { this.renderHome(); return; }
+        const pool = Object.keys(COLUMN_DATABASE).filter(k => k !== 'featured').flatMap(k => COLUMN_DATABASE[k]);
+        const res = pool.filter(i => i.name.toLowerCase().includes(q.toLowerCase()));
+        let html = `<div style="padding:15px"><h3>Search Results</h3></div><div class="grid-container">`;
+        res.forEach(item => html += this.cardTemplate(item));
+        root.innerHTML = html + (res.length ? '</div>' : '<p style="padding:15px">Nothing found.</p>');
+    },
+
+    renderHome: function() {
+        const type = this.currentTab;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        if(document.getElementById('tab-' + type)) document.getElementById('tab-' + type).classList.add('active');
+        
+        let html = '';
+        if(type === 'all') {
+            html += `<div style="padding:15px"><h3>🧩 Featured ➡</h3></div><div class="featured-wrapper">`;
+            COLUMN_DATABASE.featured.forEach(f => {
+                html += `
+                <div class="feat-card" onclick="Engine.navigate('/${f.id}')">
+                    <div class="feat-img-wrap"><img src="${f.banner}"><span class="feat-tag">${f.tag}</span></div>
+                    <div style="display:flex; align-items:center; padding:12px; gap:10px;">
+                        <img src="${f.img}" style="width:50px; height:50px; border-radius:10px;">
+                        <div><div style="font-weight:700; font-size:14px;">${f.name}</div><div style="font-size:11px; color:var(--secondary)">★ ${f.rating}</div></div>
+                    </div>
+                </div>`;
+            });
+            html += `</div><h3 style="padding:15px">🎁 For You ⬇</h3>`;
+        }
+
+        html += `<div class="grid-container">`;
+        const data = type === 'all' ? [...COLUMN_DATABASE.games, ...COLUMN_DATABASE.apps] : (COLUMN_DATABASE[type] || []);
+        data.forEach(i => html += this.cardTemplate(i));
+        document.getElementById('root').innerHTML = html + `</div>`;
+    },
+
+    cardTemplate: (i) => `
+        <div style="display:flex; align-items:center; gap:15px; cursor:pointer;" onclick="Engine.navigate('/${i.id}')">
+            <img src="${i.img}" style="width:60px; height:60px; border-radius:12px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); object-fit:cover;">
+            <div><p style="font-weight:600">${i.name}</p><p style="font-size:12px; color:#D1A44C;">★ ${i.rating}</p></div>
+        </div>`,
+
+    page: function(id) {
+        const p = PAGE_DATABASE[id];
+        const pool = [...(COLUMN_DATABASE.games||[]), ...(COLUMN_DATABASE.apps||[]), ...(COLUMN_DATABASE.pc||[]), ...(COLUMN_DATABASE.mods||[]), ...(COLUMN_DATABASE.featured||[])];
+        const c = pool.find(i => i.id === id);
+
+        if(!p || !c) { this.renderHome(); return; }
+
+        // --- DYNAMIC METADATA SUPPORT ---
+        document.title = p.metaTitle || `${c.name} Download APK - BitManiac`;
+        const metaDescTag = document.getElementById('meta-description');
+        if(metaDescTag && p.metaDesc) {
+            metaDescTag.setAttribute('content', p.metaDesc);
+        }
+
+        let ssHtml = '';
+        if(p.screenshots) p.screenshots.forEach(src => ssHtml += `<img src="${src}" class="ss-img" onerror="this.style.display='none'">`);
+
+        document.getElementById('root').innerHTML = `
+            <div style="padding:15px; max-width:800px; margin:0 auto;">
+                <div class="breadcrumbs"><b onclick="Engine.navigate('/')">Home</b> ⨠ ${p.category} ⨠ <span>${c.name}</span></div>
+                <div style="display:flex; gap:20px; align-items:center; margin-bottom:20px;">
+                    <img src="${c.img}" style="width:90px; height:90px; border-radius:20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <div><h1>${c.name}</h1><p style="color:var(--accent); font-weight:700;">Verified & Free</p></div>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-item"><div class="stat-val">${p.rating}★</div><div class="stat-lbl">Rating</div></div>
+                    <div class="stat-item"><div class="stat-val">${p.dl || '10M+'}</div><div class="stat-lbl">Downloads</div></div>
+                    <div class="stat-item"><div class="stat-val">${p.size || 'Varies'}</div><div class="stat-lbl">Size</div></div>
+                </div>
+
+                <div class="ss-container">${ssHtml}</div>
+
+                <div style="font-weight:800; margin:15px 0 10px;">Description</div>
+                <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:15px; font-size:14px; color:var(--secondary); line-height:1.6;">${p.desc}</div>
+
+                <div class="ad-slot" id="ad-top">
+                    </div>
+
+                <button class="dl-btn" id="dlBtn" onclick="Engine.startTimer('${p.download_url}')">DOWNLOAD NOW</button>
+
+                <div class="ad-slot" id="ad-bottom">
+                    </div>
+
+                <div class="footer-card">
+                    <h4>How to Install?</h4>
+                    <p style="font-size:13px; color:var(--secondary)">1. Enable 'Unknown Sources' in Settings. <br>2. Download the APK file. <br>3. Locate file in Downloads and tap Install.</p>
+                </div>
+            </div>`;
+        window.scrollTo(0,0);
+    },
+
+    startTimer: function(finalUrl) {
+        window.open(this.adsterraURL, '_blank');
+
+        let count = 10;
+        const btn = document.getElementById('dlBtn');
+        btn.disabled = true;
+        
+        const timer = setInterval(() => {
+            count--;
+            btn.innerText = `Generating Secure Link (${count}s)...`;
+            if(count <= 0) {
+                clearInterval(timer);
+                btn.disabled = false;
+                btn.innerText = "Click to Download APK";
+                btn.onclick = () => { window.open(finalUrl, '_blank'); };
+            }
+        }, 1000);
+    },
+
+    // --- PHASE 2 CORE ROUTER ---
+    router: function() {
+        const path = window.location.pathname.replace('/', '');
+        
+        if (path && PAGE_DATABASE[path]) { 
+            this.page(path); 
+        } else { 
+            this.renderHome(); 
+        }
+    },
+    
+    tab: function(page) {
+        this.toggleMenu();
+        let title = "Notification"; 
+        let content = page;
+        
+        if (page === 'privacy') {
+            title = "🛡 Privacy Policy";
+            content = "We value your privacy. This site may use third-party cookies for advertising and analytics. We do not collect or distribute your personal data. All files provided are for educational & entertainment purposes and scanned with virustotal.com & malwarebytes.com.";
+        } else if (page === 'about') {
+            title = "🌐 About Us";
+            content = "Welcome to BitManiac APKs, engineered by Carlos Publishers. We are dedicated to providing gamers and tech enthusiasts with high-quality, verified software, games, and mods. Built for the community, driven by perfection. We use Virus Total and Malwarebytes to scan and protect files. For more info visit virustotal.com & malwarebytes.com";
+        }
+
+        document.getElementById('modalBody').innerHTML = `
+            <button class="modal-close" onclick="Engine.closeModal({target: {className: 'modal-close'}})">x</button>
+            <h2 style="margin-bottom:15px; color:var(--accent);">${title}</h2>
+            <div style="font-size:14px; line-height:1.6; color:var(--secondary);">${content}</div>
+        `;
+        document.getElementById('infoModal').style.display = 'flex';
+    },
+
+    closeModal: function(e) {
+        if(e.target.id === 'infoModal' || e.target.className === 'modal-close') {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+    }
+};
+
+// Listeners for the History API
+window.onpopstate = () => Engine.router();
+window.onload = () => Engine.router();
+</script>
+</body>
+</html>
